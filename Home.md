@@ -9,7 +9,7 @@
 `python quicklook.py -f data/ESF_DATA_ORIG.csv --columns`
  - Plot variable for visual inspection  
 `python quicklook.py -f data/ESF_DATA_ORIG.csv --colidx 4 -v`
- - safe plot of variable to png  
+ - Safe plot of variable to png  
 `python quicklook.py -f data/ESF_DATA_ORIG.csv --colidx 4 -o`
 <Column_Access_to_Electricity.png>
 
@@ -21,21 +21,24 @@
  - Default sort is _['Region', 'Sub Region', 'Country']_  
 `python quicklook.py -f data/ESF_DATA_ORIG.csv -s 1,2,0 --table`
 
-Visualising data
- - Show available regions
-python quicklook.py -f data/ESF_DATA_ORIG.csv --regions
- - display data from a selected region
-python quicklook.py -f data/ESF_DATA_ORIG.csv --region 'East Asia and Pacific' --table
- - display output graphs
-python quicklook.py -f data/ESF_DATA_ORIG.csv --region 'East Asia and Pacific' -v
- - save output graphs to PNG image (300 dpi)
-python quicklook.py -f data/ESF_DATA_ORIG.csv --region 'East Asia and Pacific' -o
+# Visualising data
+## Regional plots
+ - Show available regions  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv --regions`
+ - Display data from a selected region  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv --region 'East Asia and Pacific' --table`
+ - Plot data from a selected region  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv --region 'East Asia and Pacific' -v`
+ - Save output graphs to PNG image (300 dpi)  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv --region 'East Asia and Pacific' -o`
 
+## Subregional plots
 display data from a selected subregion
 python quicklook.py -f data/ESF_DATA_ORIG.csv --subregions
 python quicklook.py -f data/ESF_DATA_ORIG.csv --subregion 'Pacific' --table
 python quicklook.py -f data/ESF_DATA_ORIG.csv --subregion 'Pacific' -v
 
+## All data plots
 display data over all regions and subregions
 python quicklook.py -f data/ESF_DATA_ORIG.csv -v
 python quicklook.py -f data/ESF_DATA_ORIG.csv -o
