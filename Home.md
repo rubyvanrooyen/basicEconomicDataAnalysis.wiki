@@ -9,9 +9,18 @@
 `python quicklook.py -f SDE_SATS_DATA_RvR_CS.csv --columns`
  - Plot variable for visual inspection  
 `python quicklook.py -f SDE_SATS_DATA_RvR_CS.csv --colidx 4 -v`
- - Safe plot of variable to png  
+ - Save output graphs to PNG image (300 dpi)  
 `python quicklook.py -f SDE_SATS_DATA_RvR_CS.csv --colidx 4 -o`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Column_Access_to_Electricity.png)
+
+# Simple correlation evaluation between columns
+ - Select columns from list  
+`python quicklook.py -f SDE_SATS_DATA_RvR_CS.csv --column`
+ - Plot two variables against each other for visual inspection  
+`python quicklook.py -f SDE_SATS_DATA_RvR_CS.csv --xcol 11 --ycol 6 -v`
+ - Save output graphs to PNG image (300 dpi)  
+`python quicklook.py -f SDE_SATS_DATA_RvR_CS.csv --xcol 11 --ycol 6 -o`
+![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Employment_to_Population_Ratio.png)
 
 # Sorting order for indicators
  - Show indicators and note the index number  
