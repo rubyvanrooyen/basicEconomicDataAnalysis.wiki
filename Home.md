@@ -13,14 +13,13 @@
 `python quicklook.py -f data/ESF_DATA_ORIG.csv --colidx 4 -o`
 <Column_Access_to_Electricity.png>
 
-...data (changing/sorting)
-changing the sort order of indicators
- - show indicators and note the index number
-python quicklook.py -f data/ESF_DATA_ORIG.csv --indicators
- - list index numbers in the order you want it sort
-python quicklook.py -f data/ESF_DATA_ORIG.csv -s 0,1,2 --table
- - default sort is ['Region', 'Sub Region', 'Country']
-python quicklook.py -f data/ESF_DATA_ORIG.csv -s 1,2,0 --table
+# Sorting order for indicators
+ - Show indicators and note the index number  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv --indicators`
+ - List index numbers in the order you want the indicators  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv -s 0,1,2 --table`
+ - Default sort is _['Region', 'Sub Region', 'Country']_  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv -s 1,2,0 --table`
 
 Visualising data
  - Show available regions
