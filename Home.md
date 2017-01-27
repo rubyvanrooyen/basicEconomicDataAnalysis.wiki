@@ -43,8 +43,9 @@
 `python quicklook.py -f data/ESF_DATA_ORIG.csv --subregion 'Pacific' -o`
 
 ## All data plots
-display data over all regions and subregions
-python quicklook.py -f data/ESF_DATA_ORIG.csv -v
-python quicklook.py -f data/ESF_DATA_ORIG.csv -o
+ - Display data over all regions and subregions  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv -v`
+ - Save output graphs to PNG image (300 dpi)  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv -o`
 
 
