@@ -33,10 +33,14 @@
 `python quicklook.py -f data/ESF_DATA_ORIG.csv --region 'East Asia and Pacific' -o`
 
 ## Subregional plots
-display data from a selected subregion
-python quicklook.py -f data/ESF_DATA_ORIG.csv --subregions
-python quicklook.py -f data/ESF_DATA_ORIG.csv --subregion 'Pacific' --table
-python quicklook.py -f data/ESF_DATA_ORIG.csv --subregion 'Pacific' -v
+ - Show available subregions  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv --subregions`
+ - Display data from a selected subregion  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv --subregion 'Pacific' --table`
+ - Plot data from a selected subregion  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv --subregion 'Pacific' -v`
+ - Save output graphs to PNG image (300 dpi)  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv --subregion 'Pacific' -o`
 
 ## All data plots
 display data over all regions and subregions
