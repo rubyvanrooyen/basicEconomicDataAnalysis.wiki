@@ -1,18 +1,16 @@
+# View data
+ - Display all data from file neatly  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv --table`
+ - Display indicators and variable  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv --indicators --columns`
 
-View data
-Display all data from file neatly
-python quicklook.py -f data/ESF_DATA_ORIG.csv --table
-
-Display indicators and variable
-python quicklook.py -f data/ESF_DATA_ORIG.csv --indicators --columns
-
-display selected variable for quick data investigation
- - show column names containing variables
-python quicklook.py -f data/ESF_DATA_ORIG.csv --columns
- - plot variable for visual inspection
-python quicklook.py -f data/ESF_DATA_ORIG.csv --colidx 4 -v
- - safe plot of variable to png
-python quicklook.py -f data/ESF_DATA_ORIG.csv --colidx 4 -o
+# Display selected variable for quick data investigation
+ - Show column names containing variables  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv --columns`
+ - Plot variable for visual inspection  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv --colidx 4 -v`
+ - safe plot of variable to png  
+`python quicklook.py -f data/ESF_DATA_ORIG.csv --colidx 4 -o`
 <Column_Access_to_Electricity.png>
 
 ...data (changing/sorting)
