@@ -33,11 +33,11 @@ or
 
 # Sorting order for indicators
  - Show indicators and note the index number  
-`python quicklook.py -f SDE_STATS_CS.csv --indicators`
+`python quicklook.py --indicators SDE_STATS_CS.csv`
  - List index numbers in the order you want the indicators  
-`python quicklook.py -f SDE_STATS_CS.csv -s 0,1,2 --table`
+`python quicklook.py -s 0,1,2 --table SDE_STATS_CS.csv`
  - Default sort is _['Region', 'Sub Region', 'Country']_  
-`python quicklook.py -f SDE_STATS_CS.csv -s 1,2,0 --table`
+`python quicklook.py -s 1,2,0 --table SDE_STATS_CS.csv`
 
 # Visualising data
 ## Regional plots
