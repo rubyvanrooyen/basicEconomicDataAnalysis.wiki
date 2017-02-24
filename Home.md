@@ -9,7 +9,7 @@
 `python quicklook.py --columns SDE_STATS_CS.csv`
  - Plot variable for visual inspection  
 `python quicklook.py --colidx 6 -v SDE_STATS_CS.csv`  
-or
+or  
 `python quicklook.py --colidx 8 -v SDE_DATA_*`
  - Save output graphs to PNG image (300 dpi)  
 `python quicklook.py --colidx 6 -o SDE_STATS_CS.csv`
