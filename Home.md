@@ -42,6 +42,14 @@
 `python quicklook.py -f SDE_STATS_CS.csv --region 'East Asia and Pacific' -o`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Region_East_Asia_and_Pacific_Variable_Employment_to_Population_Ratio.png)
 
+## User defined regions
+ - African Space Nations: Algeria, Angola, Egypt, Kenya, Morocco, Nigeria, South Africa, Tunisia  
+`python quicklook.py -f SDE_STATS_CS.csv --region 'African Space Nations' --table`
+ - SKA Africa: Botswana, Ghana, Kenya, Madagascar, Mauritius, Mozambique, Namibia, South Africa, Zambia  
+`python quicklook.py -f SDE_STATS_CS.csv --region 'SKA Africa' -v`
+ - SKA Organisation: Australia, Canada, China, India, Italy, Netherlands, New Zealand, South Africa, Sweden, United Kingdom  
+`python quicklook.py -f SDE_STATS_CS.csv --region 'SKA Organisation' -v`
+
 ## Subregional plots
  - Show available subregions  
 `python quicklook.py -f SDE_STATS_CS.csv --subregions`
