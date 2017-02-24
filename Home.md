@@ -14,18 +14,22 @@ or
  - Save output graphs to PNG image (300 dpi)  
 `python quicklook.py --colidx 6 -o SDE_STATS_CS.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Column_Access_to_Electricity.png)
-`python quicklook.py --colidx 8 -o SDE_DATA_*`
+`python quicklook.py --colidx 8 -o SDE_DATA_*.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Column_Employment_to_Population_Ratio.png)
 
 
 # Simple correlation evaluation between columns
  - Select columns from list  
-`python quicklook.py -f SDE_STATS_CS.csv --column`
+`python quicklook.py --columns SDE_STATS_CS.csv`
  - Plot two variables against each other for visual inspection  
-`python quicklook.py -f SDE_STATS_CS.csv --xcol 13 --ycol 8 -v`
+`python quicklook.py --xcol 13 --ycol 8 -v SDE_STATS_CS.csv`  
+or  
+`python quicklook.py --xcol 13 --ycol 8 -v tmp/SDE_DATA_*.csv`
  - Save output graphs to PNG image (300 dpi)  
-`python quicklook.py -f SDE_STATS_CS.csv --xcol 13 --ycol 8 -o`
+`python quicklook.py --xcol 13 --ycol 8 -o SDE_STATS_CS.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Employment_to_Population_Ratio.png)
+`python quicklook.py --xcol 13 --ycol 11 -o tmp/SDE_DATA_*.csv`
+![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Population_Growth.png)
 
 # Sorting order for indicators
  - Show indicators and note the index number  
