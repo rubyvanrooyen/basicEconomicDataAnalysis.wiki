@@ -1,8 +1,8 @@
 # View data
  - Display all data from file neatly  
-`python quicklook.py -f SDE_STATS_CS.csv --table`
+`python quicklook.py --table SDE_STATS_CS.csv`
  - Display indicators and variable  
-`python quicklook.py -f SDE_STATS_CS.csv --indicators --columns`
+`python quicklook.py --indicators --columns SDE_STATS_CS.csv`
 
 # Display selected variable for quick data investigation
  - Show column names containing variables  
