@@ -6,12 +6,17 @@
 
 # Display selected variable for quick data investigation
  - Show column names containing variables  
-`python quicklook.py -f SDE_STATS_CS.csv --columns`
+`python quicklook.py --columns SDE_STATS_CS.csv`
  - Plot variable for visual inspection  
-`python quicklook.py -f SDE_STATS_CS.csv --colidx 6 -v`
+`python quicklook.py --colidx 6 -v SDE_STATS_CS.csv`  
+or
+`python quicklook.py --colidx 8 -v SDE_DATA_*`
  - Save output graphs to PNG image (300 dpi)  
-`python quicklook.py -f SDE_STATS_CS.csv --colidx 6 -o`
+`python quicklook.py --colidx 6 -o SDE_STATS_CS.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Column_Access_to_Electricity.png)
+`python quicklook.py --colidx 8 -o SDE_DATA_*`
+![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Column_Employment_to_Population_Ratio.png)
+
 
 # Simple correlation evaluation between columns
  - Select columns from list  
