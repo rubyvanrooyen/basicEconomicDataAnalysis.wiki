@@ -24,11 +24,11 @@ or
  - Plot two variables against each other for visual inspection  
 `python quicklook.py --xcol 13 --ycol 8 -v SDE_STATS_CS.csv`  
 or  
-`python quicklook.py --xcol 13 --ycol 8 -v tmp/SDE_DATA_*.csv`
+`python quicklook.py --xcol 13 --ycol 8 -v SDE_DATA_*.csv`
  - Save output graphs to PNG image (300 dpi)  
 `python quicklook.py --xcol 13 --ycol 8 -o SDE_STATS_CS.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Employment_to_Population_Ratio.png)
-`python quicklook.py --xcol 13 --ycol 11 -o tmp/SDE_DATA_*.csv`
+`python quicklook.py --xcol 13 --ycol 11 -o SDE_DATA_*.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Population_Growth.png)
 
 # Sorting order for indicators
@@ -42,36 +42,43 @@ or
 # Visualising data
 ## Regional plots
  - Show available regions  
-`python quicklook.py -f SDE_STATS_CS.csv --regions`
+`python quicklook.py --regions SDE_STATS_CS.csv`
  - Display data from a selected region  
-`python quicklook.py -f SDE_STATS_CS.csv --region 'East Asia and Pacific' --table`
+`python quicklook.py --region 'East Asia and Pacific' --table SDE_STATS_CS.csv`
  - Plot data from a selected region  
-`python quicklook.py -f SDE_STATS_CS.csv --region 'East Asia and Pacific' -v`
+`python quicklook.py --region 'East Asia and Pacific' -v SDE_STATS_CS.csv`  
+or  
+`python quicklook.py --region 'East Asia and Pacific' -v SDE_DATA_*.csv`
  - Save output graphs to PNG image (300 dpi)  
-`python quicklook.py -f SDE_STATS_CS.csv --region 'East Asia and Pacific' -o`
+`python quicklook.py --region 'East Asia and Pacific' -o SDE_STATS_CS.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Region_East_Asia_and_Pacific_Variable_Employment_to_Population_Ratio.png)
 
 ## User defined regions
  - African Space Nations: Algeria, Angola, Egypt, Kenya, Morocco, Nigeria, South Africa, Tunisia  
-`python quicklook.py -f SDE_STATS_CS.csv --region 'African Space Nations' --table`
+`python quicklook.py --region 'African Space Nations' --table SDE_STATS_CS.csv`
  - SKA Africa: Botswana, Ghana, Kenya, Madagascar, Mauritius, Mozambique, Namibia, South Africa, Zambia  
-`python quicklook.py -f SDE_STATS_CS.csv --region 'SKA Africa' -v`
+`python quicklook.py --region 'SKA Africa' -v SDE_STATS_CS.csv`  
+or  
+`python quicklook.py --region 'SKA Africa' -o SDE_DATA_*.csv`
+![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Region_SKA_Africa_Variable_Corruption_Perceptions_Index.png)
  - SKA Organisation: Australia, Canada, China, India, Italy, Netherlands, New Zealand, South Africa, Sweden, United Kingdom  
-`python quicklook.py -f SDE_STATS_CS.csv --region 'SKA Organisation' -v`
+`python quicklook.py --region 'SKA Organisation' -v SDE_DATA_*.csv`
 
 ## Subregional plots
  - Show available subregions  
-`python quicklook.py -f SDE_STATS_CS.csv --subregions`
+`python quicklook.py --subregions SDE_STATS_CS.csv`
  - Display data from a selected subregion  
-`python quicklook.py -f SDE_STATS_CS.csv --subregion 'Pacific' --table`
+`python quicklook.py --subregion 'Pacific' --table SDE_STATS_CS.csv`
  - Plot data from a selected subregion  
-`python quicklook.py -f SDE_STATS_CS.csv --subregion 'Pacific' -v`
+`python quicklook.py --subregion 'Pacific' -v SDE_STATS_CS.csv`  
+or  
+`python quicklook.py --subregion 'Pacific' -v SDE_DATA_*.csv`
  - Save output graphs to PNG image (300 dpi)  
-`python quicklook.py -f SDE_STATS_CS.csv --subregion 'Pacific' -o`
+`python quicklook.py --subregion 'Pacific' -o SDE_STATS_CS.csv`
 
 ## All data plots
  - Display data over all regions and subregions  
-`python quicklook.py -f SDE_STATS_CS.csv -v`
+`python quicklook.py -v SDE_STATS_CS.csv`
  - Save output graphs to PNG image (300 dpi)  
-`python quicklook.py -f SDE_STATS_CS.csv -o`
+`python quicklook.py -o SDE_STATS_CS.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Variable_Youth_Unemployment.png)
