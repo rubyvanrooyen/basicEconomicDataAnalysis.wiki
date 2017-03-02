@@ -160,7 +160,19 @@ or
 
 
 # Combination Plots
-python quicklook.py --colidx 13 --region 'SKA Africa' -v data/*.csv (use both -v and -o options here to show more complex queries)
+Start to combine options to create more specific plots. Also note the use of both `-v` and `-o` options here to show more complex queries
+* Display a single variable for a region
+`python quicklook.py --colidx 13 --region 'SKA Africa' -v -o data/SDE_DATA_*.csv`  
+![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Column_Youth_Unemployment.png)
+
+* To display multiple variables a list of column indices can be provided.  
+Note: all variables used in the display must have the same unit else the display will be useless  
+Example display both Population Growth and Youth Unemployment variables  
+`python quicklook.py --colidx 11,13 --region 'SKA Africa' -v data/SDE_DATA_2014.csv`
+
+* To show this over multiple years cause a lot of clutter on the graph and thus a legend will not be displayed.  
+Rather refer to the output to know what each marker on the graph represent
+`python quicklook.py --colidx 11,13 --region 'SKA Africa' -v data/SDE_DATA_*.csv --nolegend`
 
 ## Simple correlation evaluation between columns
  - Show column names containing variables  
@@ -174,7 +186,6 @@ or
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Employment_to_Population_Ratio.png)
 `python quicklook.py --xcol 13 --ycol 11 -o SDE_DATA_*.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Population_Growth.png)
-
 
 
 # All Data Plots
