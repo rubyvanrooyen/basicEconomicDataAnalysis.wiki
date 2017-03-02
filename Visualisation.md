@@ -187,7 +187,7 @@ or
 `python quicklook.py --xcol 13 --ycol 11 -v data/SDE_DATA_*.csv`  
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Population_Growth_dates.png)
 
-For small regions there is not a lot of data and the `--linefit` option may be selected to help clear up where the data lies
+For small regions there is not a lot of data and the `--linefit` option may be selected to help clear up where the data lies  
 `python quicklook.py --xcol 13 --ycol 11 -v --region 'SKA Africa' data/SDE_DATA_*.csv --linefit`  
 You can do it for larger data sets as well  
 `python quicklook.py --xcol 13 --ycol 11 -v data/SDE_DATA_*.csv --linefit`
