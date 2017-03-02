@@ -161,7 +161,7 @@ or
 
 # Combination Plots
 Start to combine options to create more specific plots. Also note the use of both `-v` and `-o` options here to show more complex queries
-* Display a single variable for a region
+* Display a single variable for a region  
 `python quicklook.py --colidx 13 --region 'SKA Africa' -v -o data/SDE_DATA_*.csv`  
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Column_Youth_Unemployment.png)
 
@@ -171,7 +171,7 @@ Example display both Population Growth and Youth Unemployment variables
 `python quicklook.py --colidx 11,13 --region 'SKA Africa' -v data/SDE_DATA_2014.csv`
 
 * To show this over multiple years cause a lot of clutter on the graph and thus a legend will not be displayed.  
-Rather refer to the output to know what each marker on the graph represent
+Rather refer to the output to know what each marker on the graph represent  
 `python quicklook.py --colidx 11,13 --region 'SKA Africa' -v data/SDE_DATA_*.csv --nolegend`
 
 ## Simple correlation evaluation between columns
@@ -181,9 +181,21 @@ Rather refer to the output to know what each marker on the graph represent
 or  
 `python quicklook.py --xcol 13 --ycol 8 -v data/SDE_DATA_*.csv --linefit`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Employment_to_Population_Ratio_dates.png)
-or  
-`python quicklook.py --xcol 13 --ycol 11 -v data/SDE_DATA_*.csv`
 
+## Regional correlation
+* Consider various options for evaluating correlation between Youth Unemployment and Population Growth  
+`python quicklook.py --xcol 13 --ycol 11 -v data/SDE_DATA_*.csv`  
+![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Population_Growth_dates.png)
+
+For small regions there is not a lot of data and the `--linefit` option may be selected to help clear up where the data lies
+`python quicklook.py --xcol 13 --ycol 11 -v --region 'SKA Africa' data/SDE_DATA_*.csv --linefit`  
+You can do it for larger data sets as well  
+`python quicklook.py --xcol 13 --ycol 11 -v data/SDE_DATA_*.csv --linefit`
+
+Per year evaluation  
+`python quicklook.py --xcol 13 --ycol 11 -v data/SDE_DATA_2014.csv`  
+or  
+`python quicklook.py --xcol 13 --ycol 11 -v --region 'Africa' data/SDE_DATA_2014.csv`
 
 # All Data Plots
 * Display data over all regions and subregions  
