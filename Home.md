@@ -58,7 +58,7 @@ or
 where * is the standard wildcard character that will list all CSV files available
 
 ## View data
- - Display indicators and variable (expected to be the same for all CSV files)  
+* Display indicators and variable (expected to be the same for all CSV files)  
 `python quicklook.py --indicators --columns data/SDE_DATA_2014.csv`  
 ```
 indicators:
@@ -94,25 +94,29 @@ columns:
 	 28 - Population
 	 29 - GDP
 ```
- - Display all data from a file to screen  
+* Display all data from a file to screen  
 `python quicklook.py --table data/SDE_DATA_2014.csv`
 
 ## Display selected variable for quick data investigation
- - Show column names containing variables  
+* The display options requires column numbers associated to the sheet headers. To find these indices, select columns as listed  
 `python quicklook.py --columns data/SDE_DATA_2014.csv`
- - Plot variable for visual inspection  
-`python quicklook.py --colidx 6 -v SDE_STATS_CS.csv`  
-or  
-`python quicklook.py --colidx 8 -v SDE_DATA_*`
- - Save output graphs to PNG image (300 dpi)  
-`python quicklook.py --colidx 6 -o SDE_STATS_CS.csv`
+* Quick visualisation to evaluate usefulness or completeness of variable, or to inspect relevance of variable across selected regions.
+  * Plot variable for all countries (note the `-v` option required to display the graphs generated)  
+`python quicklook.py --colidx 6 -v data/SDE_DATA_2014.csv`  
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Column_Access_to_Electricity.png)
-`python quicklook.py --colidx 8 -o SDE_DATA_*.csv`
+or  
+`python quicklook.py --colidx 8 -o data/SDE_DATA_*.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Column_Employment_to_Population_Ratio.png)
+
+  * Save output graphs to PNG image (300 dpi)  
+`python quicklook.py --colidx 6 -o SDE_STATS_CS.csv`  
+or  
+`python quicklook.py --colidx 8 -o SDE_DATA_*.csv`  
+Output the image to the current working directory using default naming convension: `Column_<Variable_Name>.PNG`
 
 
 ## Simple correlation evaluation between columns
- - Select columns from list  
+ - Show column names containing variables  
 `python quicklook.py --columns SDE_STATS_CS.csv`
  - Plot two variables against each other for visual inspection  
 `python quicklook.py --xcol 13 --ycol 8 -v SDE_STATS_CS.csv`  
