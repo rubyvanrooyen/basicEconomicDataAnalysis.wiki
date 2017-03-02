@@ -23,7 +23,7 @@ Reference: Carla's PhD
 # Processing
 For Excel spreadsheet workbooks containing data over multiple years, each sheet must extracted independently to create a CSV file per year. The software makes provision for processing multiple CSV files.  
 
-Visualisation tools
+[Visualisation tools](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/wiki/Visualisation)
 ```
 Typical usage  
 python quicklook.py [options] <filename0.csv> <filename1.csv> ...  
