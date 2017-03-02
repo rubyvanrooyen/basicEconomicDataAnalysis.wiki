@@ -1,3 +1,4 @@
+# Usage
 For Excel spreadsheet workbooks containing data over multiple years, each sheet must extracted independently to create a CSV file per year. The software makes provision for processing multiple CSV files.  
 ```
 python quicklook.py -h
@@ -34,7 +35,7 @@ or
 `python quicklook.py [options] <*.csv>`  
 where * is the standard wildcard character that will list all CSV files available
 
-# View data
+# Output data
 * Display indicators and variable (expected to be the same for all CSV files)  
 `python quicklook.py --indicators --columns data/SDE_DATA_2014.csv`  
 ```
@@ -74,7 +75,17 @@ columns:
 * Display all data from a file to screen  
 `python quicklook.py --table data/SDE_DATA_2014.csv`
 
-# Display selected variable for quick data investigation
+* Sorting order for indicators
+  * Show indicators and note the index number  
+`python quicklook.py --indicators SDE_STATS_CS.csv`
+  * List index numbers in the order you want the indicators  
+`python quicklook.py -s 0,1,2 --table SDE_STATS_CS.csv`
+  * Default sort is _['Region', 'Sub Region', 'Country']_  
+`python quicklook.py -s 1,2,0 --table SDE_STATS_CS.csv`
+
+
+# Variable Plots
+Display selected variable for quick data investigation
 * The display options requires column numbers associated to the sheet headers.  
 To find these indices, select columns as listed  
 `python quicklook.py --columns data/SDE_DATA_2014.csv`
@@ -83,17 +94,73 @@ To find these indices, select columns as listed
 `python quicklook.py --colidx 6 -v data/SDE_DATA_2014.csv`  
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Column_Access_to_Electricity.png)
 or  
-`python quicklook.py --colidx 8 -o data/SDE_DATA_*.csv`
+`python quicklook.py --colidx 8 -v data/SDE_DATA_*.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Column_Employment_to_Population_Ratio.png)
 
   * Save output graphs to PNG image (300 dpi)  
-`python quicklook.py --colidx 6 -o SDE_STATS_CS.csv`  
+`python quicklook.py --colidx 6 -o data/SDE_DATA_2014.csv`  
 or  
-`python quicklook.py --colidx 8 -o SDE_DATA_*.csv`  
+`python quicklook.py --colidx 8 -o data/SDE_DATA_*.csv`  
 Output the image to the current working directory using default naming convension: `Column_<Variable_Name>.PNG`
 
-* Quick visualisation to inspect relevance of variable across selected regions
 
+# Regional Plots
+Quick visualisation to inspect relevance of variable across selected regions
+* Show available regions  
+`python quicklook.py --regions data/SDE_DATA_2014.csv`
+```
+Data Regions:
+	Africa
+	Africa (Middle East and North Africa)
+	Africa (Sub Saharan Africa)
+	East Asia and Pacific
+	Europe and Central Asia
+	Latin America and Caribbean
+	Middle East and North Africa
+	South Asia
+	The Americas
+Additional Regions:
+	African Space Nations
+	SKA Africa
+	SKA Organisation
+```
+* Display data from a selected region  
+`python quicklook.py --region 'East Asia and Pacific' --table data/SDE_DATA_2014.csv`
+* Plot data from a selected region  
+`python quicklook.py --region 'Africa' -v data/SDE_DATA_2014.csv`  
+or  
+`python quicklook.py --region 'East Asia and Pacific' -v data/SDE_DATA_*.csv`
+![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Region_East_Asia_and_Pacific_Variable_Employment_to_Population_Ratio.png)
+* By replacing the `-v` option with a `-o` option the graphs displayed will the saved as a PNG image (300 dpi) in the current working directory  
+`python quicklook.py --region 'East Asia and Pacific' -o data/SDE_DATA_*.csv`
+
+### User defined regions
+ - African Space Nations: Algeria, Angola, Egypt, Kenya, Morocco, Nigeria, South Africa, Tunisia  
+`python quicklook.py --region 'African Space Nations' --table data/SDE_DATA_2014.csv`
+ - SKA Africa: Botswana, Ghana, Kenya, Madagascar, Mauritius, Mozambique, Namibia, South Africa, Zambia  
+`python quicklook.py --region 'SKA Africa' -v data/SDE_DATA_2014.csv`  
+or  
+`python quicklook.py --region 'SKA Africa' -o data/SDE_DATA_*.csv`
+![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Region_SKA_Africa_Variable_Corruption_Perceptions_Index.png)
+ - SKA Organisation: Australia, Canada, China, India, Italy, Netherlands, New Zealand, South Africa, Sweden, United Kingdom  
+`python quicklook.py --region 'SKA Organisation' -v data/SDE_DATA_*.csv`
+
+
+# Sub-regional Plots
+* Show available subregions  
+`python quicklook.py --subregions data/SDE_DATA_2014.csv`
+* Output data from a selected subregion  
+`python quicklook.py --subregion 'Pacific' --table data/SDE_DATA_2014.csv`
+ - Plot data from a selected subregion  
+`python quicklook.py --subregion 'Pacific' -v data/SDE_DATA_2014.csv`  
+or  
+`python quicklook.py --subregion 'Pacific' -v data/SDE_DATA_*.csv`
+ - Save output graphs to PNG image (300 dpi)  
+`python quicklook.py --subregion 'Pacific' -o data/SDE_DATA_2014.csv`
+
+
+# Combination Plots
+python quicklook.py --colidx 13 --region 'SKA Africa' -v data/*.csv (use both -v and -o options here to show more complex queries)
 
 ## Simple correlation evaluation between columns
  - Show column names containing variables  
@@ -108,54 +175,11 @@ or
 `python quicklook.py --xcol 13 --ycol 11 -o SDE_DATA_*.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Population_Growth.png)
 
-## Sorting order for indicators
- - Show indicators and note the index number  
-`python quicklook.py --indicators SDE_STATS_CS.csv`
- - List index numbers in the order you want the indicators  
-`python quicklook.py -s 0,1,2 --table SDE_STATS_CS.csv`
- - Default sort is _['Region', 'Sub Region', 'Country']_  
-`python quicklook.py -s 1,2,0 --table SDE_STATS_CS.csv`
 
-## Visualising data
-### Regional plots
- - Show available regions  
-`python quicklook.py --regions SDE_STATS_CS.csv`
- - Display data from a selected region  
-`python quicklook.py --region 'East Asia and Pacific' --table SDE_STATS_CS.csv`
- - Plot data from a selected region  
-`python quicklook.py --region 'East Asia and Pacific' -v SDE_STATS_CS.csv`  
-or  
-`python quicklook.py --region 'East Asia and Pacific' -v SDE_DATA_*.csv`
- - Save output graphs to PNG image (300 dpi)  
-`python quicklook.py --region 'East Asia and Pacific' -o SDE_STATS_CS.csv`
-![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Region_East_Asia_and_Pacific_Variable_Employment_to_Population_Ratio.png)
 
-### User defined regions
- - African Space Nations: Algeria, Angola, Egypt, Kenya, Morocco, Nigeria, South Africa, Tunisia  
-`python quicklook.py --region 'African Space Nations' --table SDE_STATS_CS.csv`
- - SKA Africa: Botswana, Ghana, Kenya, Madagascar, Mauritius, Mozambique, Namibia, South Africa, Zambia  
-`python quicklook.py --region 'SKA Africa' -v SDE_STATS_CS.csv`  
-or  
-`python quicklook.py --region 'SKA Africa' -o SDE_DATA_*.csv`
-![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Region_SKA_Africa_Variable_Corruption_Perceptions_Index.png)
- - SKA Organisation: Australia, Canada, China, India, Italy, Netherlands, New Zealand, South Africa, Sweden, United Kingdom  
-`python quicklook.py --region 'SKA Organisation' -v SDE_DATA_*.csv`
-
-### Subregional plots
- - Show available subregions  
-`python quicklook.py --subregions SDE_STATS_CS.csv`
- - Display data from a selected subregion  
-`python quicklook.py --subregion 'Pacific' --table SDE_STATS_CS.csv`
- - Plot data from a selected subregion  
-`python quicklook.py --subregion 'Pacific' -v SDE_STATS_CS.csv`  
-or  
-`python quicklook.py --subregion 'Pacific' -v SDE_DATA_*.csv`
- - Save output graphs to PNG image (300 dpi)  
-`python quicklook.py --subregion 'Pacific' -o SDE_STATS_CS.csv`
-
-### All data plots
- - Display data over all regions and subregions  
-`python quicklook.py -v SDE_STATS_CS.csv`
- - Save output graphs to PNG image (300 dpi)  
-`python quicklook.py -o SDE_STATS_CS.csv`
+# All Data Plots
+* Display data over all regions and subregions  
+`python quicklook.py -v data/SDE_DATA_2014.csv`
+* Save output graphs to PNG image (300 dpi)  
+`python quicklook.py -o data/SDE_DATA_2014.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Variable_Youth_Unemployment.png)
