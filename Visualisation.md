@@ -175,14 +175,12 @@ Rather refer to the output to know what each marker on the graph represent
 `python quicklook.py --colidx 11,13 --region 'SKA Africa' -v data/SDE_DATA_*.csv --nolegend`
 
 ## Simple correlation evaluation between columns
- - Show column names containing variables  
-`python quicklook.py --columns SDE_STATS_CS.csv`
- - Plot two variables against each other for visual inspection  
-`python quicklook.py --xcol 13 --ycol 8 -v SDE_STATS_CS.csv`  
+* Plot two variables against each other for visual inspection  
+`python quicklook.py --xcol 13 --ycol 8 -v data/SDE_DATA_2014.csv`  
 or  
-`python quicklook.py --xcol 13 --ycol 8 -v SDE_DATA_*.csv`
+`python quicklook.py --xcol 13 --ycol 8 -v data/SDE_DATA_*.csv`
  - Save output graphs to PNG image (300 dpi)  
-`python quicklook.py --xcol 13 --ycol 8 -o SDE_STATS_CS.csv`
+`python quicklook.py --xcol 13 --ycol 8 -o data/SDE_DATA_2014.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Employment_to_Population_Ratio.png)
 `python quicklook.py --xcol 13 --ycol 11 -o SDE_DATA_*.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Population_Growth.png)
