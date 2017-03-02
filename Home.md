@@ -1,10 +1,34 @@
-# View data
+# Description
+Input provided is a spreadsheet<LINK> containing economic indicative variables selected by the [analyst](mailto:carla@ska.ac.za).
+
+## Expected Layout
+Excel sheets has to be extracted as CSV data files to allow easy processing. For this to be successful care should be taken when constructing each sheet in the spreadsheet.
+
+* The first 3 columns are expected to represent [Country, Region, Sub Region]  
+The data in these columns are expected to be string formatted and the names of the countries are assumed to be unique. Thus, all data for a country will be listed in the row representing that country.
+* Columns 4 to N (where N is the last column) represents a list of selected variables.  
+All data in these columns must be numbers with '.' used to indicate the decimals. No other string or special characters are allowed in these columns and empty columns (where there are no data) will be replaced by 0 during processing.  
+The default 0 for empty data cells may be updated later.
+* The first row contains the headers of each column and assumed to be strings.
+* The second row contains contains the units for the respective columns also treated as string formatted characters.
+
+An Excel spreadsheet workbook can contain multiple sheets, each containing data for a specific year
+* The name of each sheet must be unique and contain the representative year / date of the data.
+* Headers and units across the sheets must be the same, columns with different headers will be discarded.
+* Initial implementation expects identical formatting across sheets for easy processing.
+
+Reference: Carla's PhD
+
+# Processing
+For Excel spreadsheet workbooks containing data over multiple years, each sheet must extracted independently to create a CSV file per year. The software makes provision for processing multiple CSV files.
+
+## View data
  - Display all data from file neatly  
 `python quicklook.py --table SDE_STATS_CS.csv`
  - Display indicators and variable  
 `python quicklook.py --indicators --columns SDE_STATS_CS.csv`
 
-# Display selected variable for quick data investigation
+## Display selected variable for quick data investigation
  - Show column names containing variables  
 `python quicklook.py --columns SDE_STATS_CS.csv`
  - Plot variable for visual inspection  
@@ -18,7 +42,7 @@ or
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Column_Employment_to_Population_Ratio.png)
 
 
-# Simple correlation evaluation between columns
+## Simple correlation evaluation between columns
  - Select columns from list  
 `python quicklook.py --columns SDE_STATS_CS.csv`
  - Plot two variables against each other for visual inspection  
@@ -31,7 +55,7 @@ or
 `python quicklook.py --xcol 13 --ycol 11 -o SDE_DATA_*.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Population_Growth.png)
 
-# Sorting order for indicators
+## Sorting order for indicators
  - Show indicators and note the index number  
 `python quicklook.py --indicators SDE_STATS_CS.csv`
  - List index numbers in the order you want the indicators  
@@ -39,8 +63,8 @@ or
  - Default sort is _['Region', 'Sub Region', 'Country']_  
 `python quicklook.py -s 1,2,0 --table SDE_STATS_CS.csv`
 
-# Visualising data
-## Regional plots
+## Visualising data
+### Regional plots
  - Show available regions  
 `python quicklook.py --regions SDE_STATS_CS.csv`
  - Display data from a selected region  
@@ -53,7 +77,7 @@ or
 `python quicklook.py --region 'East Asia and Pacific' -o SDE_STATS_CS.csv`
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Region_East_Asia_and_Pacific_Variable_Employment_to_Population_Ratio.png)
 
-## User defined regions
+### User defined regions
  - African Space Nations: Algeria, Angola, Egypt, Kenya, Morocco, Nigeria, South Africa, Tunisia  
 `python quicklook.py --region 'African Space Nations' --table SDE_STATS_CS.csv`
  - SKA Africa: Botswana, Ghana, Kenya, Madagascar, Mauritius, Mozambique, Namibia, South Africa, Zambia  
@@ -64,7 +88,7 @@ or
  - SKA Organisation: Australia, Canada, China, India, Italy, Netherlands, New Zealand, South Africa, Sweden, United Kingdom  
 `python quicklook.py --region 'SKA Organisation' -v SDE_DATA_*.csv`
 
-## Subregional plots
+### Subregional plots
  - Show available subregions  
 `python quicklook.py --subregions SDE_STATS_CS.csv`
  - Display data from a selected subregion  
@@ -76,7 +100,7 @@ or
  - Save output graphs to PNG image (300 dpi)  
 `python quicklook.py --subregion 'Pacific' -o SDE_STATS_CS.csv`
 
-## All data plots
+### All data plots
  - Display data over all regions and subregions  
 `python quicklook.py -v SDE_STATS_CS.csv`
  - Save output graphs to PNG image (300 dpi)  
