@@ -1,4 +1,3 @@
-# Visualisation
 For Excel spreadsheet workbooks containing data over multiple years, each sheet must extracted independently to create a CSV file per year. The software makes provision for processing multiple CSV files.  
 ```
 python quicklook.py -h
@@ -35,7 +34,7 @@ or
 `python quicklook.py [options] <*.csv>`  
 where * is the standard wildcard character that will list all CSV files available
 
-## View data
+# View data
 * Display indicators and variable (expected to be the same for all CSV files)  
 `python quicklook.py --indicators --columns data/SDE_DATA_2014.csv`  
 ```
@@ -75,7 +74,7 @@ columns:
 * Display all data from a file to screen  
 `python quicklook.py --table data/SDE_DATA_2014.csv`
 
-## Display selected variable for quick data investigation
+# Display selected variable for quick data investigation
 * The display options requires column numbers associated to the sheet headers.  
 To find these indices, select columns as listed  
 `python quicklook.py --columns data/SDE_DATA_2014.csv`
