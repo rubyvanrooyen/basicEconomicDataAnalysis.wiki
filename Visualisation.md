@@ -77,11 +77,11 @@ columns:
 
 * Sorting order for indicators
   * Show indicators and note the index number  
-`python quicklook.py --indicators SDE_STATS_CS.csv`
+`python quicklook.py --indicators data/SDE_DATA_2014.csv`
   * List index numbers in the order you want the indicators  
-`python quicklook.py -s 0,1,2 --table SDE_STATS_CS.csv`
+`python quicklook.py -s 0,1,2 --table data/SDE_DATA_2014.csv`
   * Default sort is _['Region', 'Sub Region', 'Country']_  
-`python quicklook.py -s 1,2,0 --table SDE_STATS_CS.csv`
+`python quicklook.py -s 1,2,0 --table data/SDE_DATA_2014.csv`
 
 
 # Variable Plots
