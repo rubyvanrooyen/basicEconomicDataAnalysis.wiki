@@ -176,14 +176,13 @@ Rather refer to the output to know what each marker on the graph represent
 
 ## Simple correlation evaluation between columns
 * Plot two variables against each other for visual inspection  
-`python quicklook.py --xcol 13 --ycol 8 -v data/SDE_DATA_2014.csv`  
-or  
-`python quicklook.py --xcol 13 --ycol 8 -v data/SDE_DATA_*.csv`
- - Save output graphs to PNG image (300 dpi)  
-`python quicklook.py --xcol 13 --ycol 8 -o data/SDE_DATA_2014.csv`
+`python quicklook.py --xcol 13 --ycol 8 -v -o data/SDE_DATA_2014.csv`  
 ![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Employment_to_Population_Ratio.png)
-`python quicklook.py --xcol 13 --ycol 11 -o SDE_DATA_*.csv`
-![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Population_Growth.png)
+or  
+`python quicklook.py --xcol 13 --ycol 8 -v data/SDE_DATA_*.csv --linefit`
+![](https://github.com/rubyvanrooyen/basicEconomicDataAnalysis/blob/master/output/Youth_Unemployment_vs_Employment_to_Population_Ratio_dates.png)
+or  
+`python quicklook.py --xcol 13 --ycol 11 -v data/SDE_DATA_*.csv`
 
 
 # All Data Plots
