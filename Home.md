@@ -1,5 +1,6 @@
 # Description
-Input provided is a spreadsheet<LINK> containing economic indicative variables selected by the [analyst](mailto:carla@ska.ac.za).
+Simple python tool to quickly visualise economic indicative parameters.  
+Input provided is a spreadsheet<LINK> containing variables selected by the [analyst](mailto:carla@ska.ac.za).
 
 ## Expected Layout
 Excel sheets has to be extracted as CSV data files to allow easy processing. For this to be successful care should be taken when constructing each sheet in the spreadsheet.
@@ -22,11 +23,51 @@ Reference: Carla's PhD
 # Processing
 For Excel spreadsheet workbooks containing data over multiple years, each sheet must extracted independently to create a CSV file per year. The software makes provision for processing multiple CSV files.
 
+Typical usage  
+`python quicklook.py [options] <filename0.csv> <filename1.csv> ...`  
+or  
+`python quicklook.py [options] <*.csv>`  
+where * is the standard wildcard character that will list all CSV files available
+
 ## View data
- - Display all data from file neatly  
-`python quicklook.py --table SDE_STATS_CS.csv`
- - Display indicators and variable  
-`python quicklook.py --indicators --columns SDE_STATS_CS.csv`
+ - Display indicators and variable (expected to be the same for all CSV files)  
+`python quicklook.py --indicators --columns data/SDE_DATA_2014.csv`  
+```
+indicators:
+	 0 - Country
+	 1 - Region
+	 2 - Sub Region
+columns:
+	 3 - Road Maintenance
+	 4 - Road Network
+	 5 - Net Energy Imports
+	 6 - Access to Electricity
+	 7 - Quality of Electricity Supply
+	 8 - Employment to Population Ratio
+	 9 - Labor Productivity per Person Employed
+	 10 - HDI
+	 11 - Population Growth
+	 12 - Civil Liberty and Political Freedom
+	 13 - Youth Unemployment
+	 14 - Media Freedom
+	 15 - Corruption Perceptions Index
+	 16 - Proximity to conflict
+	 17 - Unweighted Rank of Political Variables
+	 18 -  Journal Articles 2013
+	 19 -  Journal Articles per capita
+	 20 - FDI inflows
+	 21 - Domestic RnD Expenditure
+	 22 - Payments for IP use
+	 23 - Charges for IP use
+	 24 - Net Charges for IP use
+	 25 - Hi Tech Exports
+	 26 - GDP Growth
+	 27 - GDP Growth per capita
+	 28 - Population
+	 29 - GDP
+```
+ - Display all data from a file to screen  
+`python quicklook.py --table data/SDE_DATA_2014.csv`
 
 ## Display selected variable for quick data investigation
  - Show column names containing variables  
