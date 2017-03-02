@@ -21,8 +21,36 @@ An Excel spreadsheet workbook can contain multiple sheets, each containing data 
 Reference: Carla's PhD
 
 # Processing
-For Excel spreadsheet workbooks containing data over multiple years, each sheet must extracted independently to create a CSV file per year. The software makes provision for processing multiple CSV files.
+For Excel spreadsheet workbooks containing data over multiple years, each sheet must extracted independently to create a CSV file per year. The software makes provision for processing multiple CSV files.  
+```
+python quicklook.py -h
+Usage: python quicklook.py [options] <DATA file>.csv
 
+Options:
+  --version             show program's version number and exit
+  -h, --help            show this help message and exit
+  -o, --output          Save generated graph to PNG format
+  -v, --verbose         Display graphs
+
+  Data Grouping:
+    -s SORTORDER, --sort=SORTORDER
+                        Index list for sorting indicators, e.g. "0,1,2"
+    --subregions        List of subregions in data
+    --regions           List of regions in data
+    --region=REGION     Name of region to display data
+    --subregion=SUBREGION
+                        Name of subregion to display data
+    --colidx=COLIDX     Index of variable column selected
+
+  Column Correlation:
+    --ycol=YCOL         Column to plot on the Y-axis
+    --xcol=XCOL         Column to plot on the X-axis
+
+  Output/Display Options:
+    --indicators        Output indicators to screen
+    --columns           Output headers of variable columns to screen
+    --table             Display data in file to screen
+```  
 Typical usage  
 `python quicklook.py [options] <filename0.csv> <filename1.csv> ...`  
 or  
@@ -71,7 +99,7 @@ columns:
 
 ## Display selected variable for quick data investigation
  - Show column names containing variables  
-`python quicklook.py --columns SDE_STATS_CS.csv`
+`python quicklook.py --columns data/SDE_DATA_2014.csv`
  - Plot variable for visual inspection  
 `python quicklook.py --colidx 6 -v SDE_STATS_CS.csv`  
 or  
